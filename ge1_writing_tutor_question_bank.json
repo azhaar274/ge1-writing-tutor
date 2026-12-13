@@ -1,0 +1,78 @@
+{
+  "task1": [
+    {
+      "id": "t1_n01",
+      "category": "Short Narrative",
+      "prompt": "Write a short narrative about a memorable day trip you took with your family or friends.",
+      "required_points": "1. When the trip happened\n2. Who went with you\n3. Where you went\n4. How you traveled there\n5. What the weather was like\n6. What activities you did\n7. What you ate and drank\n8. Why this day was special for you"
+    },
+    {
+      "id": "t1_n02",
+      "category": "Short Narrative",
+      "prompt": "Write a short narrative about a time you lost something important and how you found it.",
+      "required_points": "1. What item you lost\n2. Why it was important to you\n3. Where you were when you noticed it was missing\n4. How you felt at that moment\n5. Where you looked first\n6. Who helped you search for it\n7. Where and how you finally found it\n8. What you learned from this experience"
+    },
+    {
+      "id": "t1_n03",
+      "category": "Short Narrative",
+      "prompt": "Write a short narrative about a celebration or festival you attended recently.",
+      "required_points": "1. What the celebration or festival was\n2. When and where it took place\n3. Who you celebrated with\n4. What clothes people wore\n5. What food and drinks were served\n6. What music, games, or activities happened\n7. Your favorite part of the event\n8. How you felt at the end of the day"
+    },
+    {
+      "id": "t1_n04",
+      "category": "Short Narrative",
+      "prompt": "Write a short narrative about a surprise or unexpected event that happened to you at school or at home.",
+      "required_points": "1. When the surprise or event happened\n2. Where you were at the time\n3. Who was involved\n4. What happened first\n5. How you felt when you realized what was happening\n6. What you did next\n7. How the situation ended\n8. Why you will remember it"
+    },
+    {
+      "id": "t1_n05",
+      "category": "Short Narrative",
+      "prompt": "Write a short narrative about a time you helped someone or received help when you had a problem.",
+      "required_points": "1. When the situation happened\n2. Where you were\n3. What the problem was\n4. Who was there with you\n5. What action was taken to help\n6. What happened right after\n7. How you or the other person felt\n8. What you learned from it"
+    },
+    {
+      "id": "t1_n06",
+      "category": "Short Narrative",
+      "prompt": "Write a short narrative about a challenging day you had and how you got through it.",
+      "required_points": "1. When this day happened\n2. Why the day started or went badly\n3. What difficulties you faced\n4. How you felt during the day\n5. What helped you keep going\n6. Who supported you or spoke with you\n7. How the day finished\n8. One lesson you took away"
+    }
+  ],
+  "task2": [
+    {
+      "id": "t2_f01",
+      "category": "Future Plans",
+      "prompt": "Write about your future plans after you finish your GE1 English course. Write at least 2 paragraphs describing your study plans, your future career goals, and why these goals are important to you.",
+      "required_points": "Paragraph 1: Your plans for further study or English learning.\nParagraph 2: The job or career you want in the future and how you will prepare for it."
+    },
+    {
+      "id": "t2_f02",
+      "category": "Future Plans",
+      "prompt": "Describe your plans for your next long holiday. Write at least 2 paragraphs explaining where you plan to go, who you will travel with, and what activities you want to do.",
+      "required_points": "Paragraph 1: Where you will go, how you will travel, and who will join you.\nParagraph 2: What places you plan to visit, what activities you will do, and why you are excited."
+    },
+    {
+      "id": "t2_f03",
+      "category": "Future Plans",
+      "prompt": "Write about how you want to improve your health and daily lifestyle over the next year. Write at least 2 paragraphs about your current habits and the changes you plan to make.",
+      "required_points": "Paragraph 1: Your current daily routine, food, and exercise habits.\nParagraph 2: New healthy habits you plan to start and how they will help your studies and life."
+    },
+    {
+      "id": "t2_f04",
+      "category": "Future Plans",
+      "prompt": "Write about your goals for the next semester at college. Write at least 2 paragraphs about the subjects or skills you want to improve and how you plan to study.",
+      "required_points": "Paragraph 1: The courses, subjects, or English skills you want to focus on next semester.\nParagraph 2: Your study schedule or habits and what results you hope to achieve."
+    },
+    {
+      "id": "t2_f05",
+      "category": "Future Plans",
+      "prompt": "Write about a new skill or hobby you plan to learn in the future. Write at least 2 paragraphs explaining what you want to learn and how you will practice it.",
+      "required_points": "Paragraph 1: What skill or hobby you want to learn and why it interests you.\nParagraph 2: How you plan to start, practice regularly, and use this skill in the future."
+    },
+    {
+      "id": "t2_f06",
+      "category": "Future Plans",
+      "prompt": "Write about your plans to save money and manage your budget in the coming months. Write at least 2 paragraphs about how you currently spend money and what changes you will make.",
+      "required_points": "Paragraph 1: What you usually spend money on and why saving can be difficult.\nParagraph 2: Your savings goals and practical steps you will take to manage your money better."
+    }
+  ]
+}

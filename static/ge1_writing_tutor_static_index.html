@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GE1 Writing Tutor</title>
+<style>
+:root{
+  --bg:#f3f6fb;
+  --card:#ffffff;
+  --ink:#172033;
+  --muted:#5b677d;
+  --primary:#1e56a0;
+  --primary-hover:#16427d;
+  --accent-bg:#eef4fc;
+  --border:#dce3ef;
+  --good:#157347;
+  --warn-bg:#fff8e6;
+  --warn-border:#f5d487;
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+}
+body{margin:0;line-height:1.5}
+.wrap{max-width:900px;margin:24px auto;padding:0 16px 40px}
+header,.panel{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;margin-bottom:18px;box-shadow:0 2px 8px rgba(23,32,51,.04)}
+header{border-top:5px solid var(--primary)}
+.badge{display:inline-block;background:var(--accent-bg);color:var(--primary);font-weight:700;font-size:12px;padding:4px 10px;border-radius:999px;margin-bottom:8px;letter-spacing:.3px}
+h1{margin:0 0 8px;font-size:28px;color:var(--ink)}
+.welcome{margin:0;color:#2c3a52;font-size:15.5px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:680px){.grid-2{grid-template-columns:1fr}}
+label{display:block;font-weight:700;margin:14px 0 6px;font-size:14.5px}
+select,input,textarea{width:100%;box-sizing:border-box;border:1px solid #c6d1e3;border-radius:10px;padding:12px;font:inherit;background:#fff;color:var(--ink)}
+select:focus,input:focus,textarea:focus{outline:2px solid #93b8ea;border-color:var(--primary)}
+textarea{min-height:200px;resize:vertical;line-height:1.6}
+.question-card{background:var(--accent-bg);border:1px solid #c9dcf5;border-radius:12px;padding:16px 18px;margin-top:16px}
+.question-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.q-tag{font-size:12.5px;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:.4px}
+.btn-secondary{background:#fff;color:var(--primary);border:1px solid #b5cbee;border-radius:8px;padding:7px 12px;font-weight:700;font-size:13.5px;cursor:pointer;width:auto;margin:0}
+.btn-secondary:hover{background:#e4eefb}
+.q-prompt{font-size:16px;font-weight:700;margin:4px 0 10px;color:#111b2e}
+.q-points{margin:0;padding-left:0;list-style:none;font-size:14.5px;color:#24324a;white-space:pre-line;background:#fff;padding:12px 14px;border-radius:8px;border:1px solid #d7e4f7}
+.meta-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px;font-size:13.5px;color:var(--muted)}
+.pill{background:#eef2f8;padding:3px 10px;border-radius:999px;font-weight:600}
+.pill.ok{background:#e6f6ee;color:var(--good)}
+.btn-primary{background:var(--primary);color:white;border:0;border-radius:10px;padding:14px 20px;font-weight:700;font-size:16px;width:100%;margin-top:16px;cursor:pointer}
+.btn-primary:hover{background:var(--primary-hover)}
+.btn-primary:disabled{opacity:.55;cursor:wait}
+.hint{font-size:13px;color:var(--muted);margin-top:6px}
+#result{display:none}
+.score-box{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:8px 0 4px}
+.score{font-size:32px;font-weight:800;color:var(--good)}
+.item{border-top:1px solid #e5eaf1;padding:14px 0}
+.tag{display:inline-block;background:#eef4fc;font-weight:800;color:var(--primary);padding:2px 8px;border-radius:6px;font-size:13px}
+.err{color:#a32929;margin:6px 0 2px}
+.fix{color:var(--good);font-weight:600;margin:2px 0 6px}
+.muted{color:var(--muted)}
+.flag{background:var(--warn-bg);border:1px solid var(--warn-border);padding:12px;border-radius:10px;margin:10px 0}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <span class="badge">GE1 ENGLISH WRITING PRACTICE</span>
+    <h1>GE1 Writing Tutor</h1>
+    <p class="welcome">Welcome to the GE1 Writing Tutor! Enter your first name, choose Task 1 or Task 2 to receive an automatic practice question, write your answer in full sentences, and click <strong>Assess my writing</strong> to get instant rubric scores and feedback.</p>
+  </header>
+
+  <section class="panel">
+    <div class="grid-2">
+      <div>
+        <label for="firstName">First name only</label>
+        <input id="firstName" type="text" maxlength="40" placeholder="Enter your first name (e.g., Sara)" autocomplete="given-name">
+        <p class="hint">First name only — do not enter your family name, ID, or phone number.</p>
+      </div>
+      <div>
+        <label for="task">Choose your task</label>
+        <select id="task">
+          <option value="task1">Task 1 – Instructions or short narrative (min. 100 words)</option>
+          <option value="task2">Task 2 – Description or future plans (min. 150 words)</option>
+        </select>
+        <p class="hint" id="taskRuleHint">Task 1 requires at least 100 words and all 8 points.</p>
+      </div>
+    </div>
+
+    <div class="question-card" aria-live="polite">
+      <div class="question-top">
+        <span class="q-tag" id="qCategory">Assigned Practice Question</span>
+        <button type="button" id="newQuestionBtn" class="btn-secondary">↻ New Question</button>
+      </div>
+      <div class="q-prompt" id="qPrompt">Loading question...</div>
+      <div class="q-points" id="qPoints"></div>
+    </div>
+
+    <label for="writing">Your writing</label>
+    <textarea id="writing" placeholder="Write your answer here in full sentences. Do not use bullet points or numbered lists."></textarea>
+
+    <div class="meta-bar">
+      <div>
+        <span class="pill" id="wordBadge">0 / 100 words</span>
+        <span class="pill" id="paraBadge">0 paragraphs</span>
+      </div>
+      <span class="muted">Write in your own words — do not copy sentences from the question.</span>
+    </div>
+
+    <button id="submit" class="btn-primary">Assess my writing</button>
+    <p id="status" class="hint" role="status"></p>
+  </section>
+
+  <section id="result" class="panel" aria-live="polite"></section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+let currentQuestion = { id: "", prompt: "", required_points: "", category: "" };
+
+function countWords(text) {
+  const cleaned = text.trim();
+  return cleaned ? cleaned.split(/\s+/).length : 0;
+}
+
+function countParagraphs(text) {
+  const lines = text.trim().split(/
++/).map(l => l.trim()).filter(Boolean);
+  return lines.length;
+}
+
+function updateCounts() {
+  const task = $("task").value;
+  const minWords = task === "task1" ? 100 : 150;
+  const words = countWords($("writing").value);
+  const paras = countParagraphs($("writing").value);
+  const wordBadge = $("wordBadge");
+  wordBadge.textContent = `${words} / ${minWords} words`;
+  wordBadge.className = words >= minWords ? "pill ok" : "pill";
+
+  const paraBadge = $("paraBadge");
+  paraBadge.textContent = `${paras} paragraph${paras === 1 ? "" : "s"}`;
+  paraBadge.className = (task === "task2" && paras >= 2) || (task === "task1" && paras >= 1) ? "pill ok" : "pill";
+}
+
+async function loadQuestion(excludeId = "") {
+  const task = $("task").value;
+  $("taskRuleHint").textContent = task === "task1"
+    ? "Task 1 requires at least 100 words and all 8 points."
+    : "Task 2 requires at least 150 words and at least 2 paragraphs.";
+  $("qPrompt").textContent = "Loading question...";
+  $("qPoints").textContent = "";
+  updateCounts();
+
+  try {
+    const query = excludeId ? `?exclude_id=${encodeURIComponent(excludeId)}` : "";
+    const res = await fetch(`/api/questions/${task}${query}`);
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || "Could not load question.");
+    currentQuestion = data.question;
+    $("qCategory").textContent = `${task === "task1" ? "Task 1" : "Task 2"} · ${currentQuestion.category || "Practice Question"}`;
+    $("qPrompt").textContent = currentQuestion.prompt;
+    $("qPoints").textContent = currentQuestion.required_points;
+  } catch (err) {
+    $("qPrompt").textContent = "Unable to load question automatically. Please refresh the page.";
+    $("qPoints").textContent = err.message;
+  }
+}
+
+$("task").addEventListener("change", () => loadQuestion());
+$("newQuestionBtn").addEventListener("click", () => loadQuestion(currentQuestion.id));
+$("writing").addEventListener("input", updateCounts);
+
+$("submit").addEventListener("click", async () => {
+  const firstName = $("firstName").value.trim();
+  const task = $("task").value;
+  const writing = $("writing").value.trim();
+
+  if (!firstName) {
+    $("status").textContent = "Please enter your first name before submitting.";
+    $("firstName").focus();
+    return;
+  }
+  if (!currentQuestion.prompt) {
+    $("status").textContent = "Please wait for a question to load first.";
+    return;
+  }
+  if (writing.length < 5) {
+    $("status").textContent = "Please write your answer before submitting.";
+    $("writing").focus();
+    return;
+  }
+
+  $("submit").disabled = true;
+  $("status").textContent = `Checking ${firstName}'s writing. Please wait…`;
+  $("result").style.display = "none";
+
+  try {
+    const r = await fetch("/api/assess", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        first_name: firstName,
+        task,
+        question_id: currentQuestion.id,
+        prompt: currentQuestion.prompt,
+        required_points: currentQuestion.required_points,
+        writing
+      })
+    });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.detail || "Assessment unavailable.");
+    render(d, firstName);
+    $("status").textContent = "Assessment complete.";
+  } catch (e) {
+    $("status").textContent = e.message;
+  } finally {
+    $("submit").disabled = false;
+  }
+});
+
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function render(d, firstName) {
+  let h = `<h2>Writing Assessment for ${esc(firstName)}</h2>`;
+  h += `<div class="score-box"><div class="score">${esc(d.total_out_of_20)}/20</div><span class="muted">Converted score: <strong>${esc(d.converted_score)}/${esc(d.converted_out_of)}</strong> · ${esc(d.word_count)} words · ${esc(d.paragraph_count)} paragraph${d.paragraph_count === 1 ? "" : "s"}</span></div>`;
+  h += `<h3>Marks and explanations</h3>`;
+  for (const c of d.criteria) {
+    h += `<div class="item"><b>${esc(c.criterion)}: ${esc(c.final_score)}/5</b><p>${esc(c.reason)}</p>${c.deduction_or_cap ? `<p class="muted">${esc(c.deduction_or_cap)}</p>` : ""}</div>`;
+  }
+  h += `<h3>Correction feedback</h3>`;
+  if (!d.corrections.length) h += `<p>No clear language errors were identified.</p>`;
+  for (const c of d.corrections) {
+    h += `<div class="item"><span class="tag">${esc(c.symbol)}</span><p class="err">${esc(c.original)}</p><p class="fix">${esc(c.suggested_correction)}</p><p>${esc(c.explanation)}</p></div>`;
+  }
+  h += `<h3>Your common error types</h3><p>${d.common_error_types.map(esc).join(" · ") || "No repeated error types identified."}</p>`;
+  h += `<h3>Overall comment</h3><p>${esc(d.overall_comment)}</p>`;
+  if (d.teacher_review_flags.length) {
+    h += `<div class="flag"><b>Teacher review needed</b><ul>${d.teacher_review_flags.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`;
+  }
+  $("result").innerHTML = h;
+  $("result").style.display = "block";
+  $("result").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+loadQuestion();
+</script>
+</body>
+</html>
